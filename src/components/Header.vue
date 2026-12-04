@@ -4,7 +4,7 @@ di file/komponen lain.
 -->
 <template>
   <nav class="bg-slate-900 text-white shadow-lg">
-    <div class="container-side-boundaries items-center justify-between">
+    <div class="container-side-boundaries items-center justify-between p-5">
 
       <!-- Untuk bagian nama website pada navbar -->
       <a href="/" class="text-[20px]">

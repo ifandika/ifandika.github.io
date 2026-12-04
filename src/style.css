@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+
+/* Untuk bagian custom tema/warna */
+@theme {
+  --color-primary: #2563eb;
+  --color-secondary: #64748b;
+  --font-display: "Poppins", sans-serif;
+}
+
+
+/* Untuk bagian custom style class */
+@layer components {
+  /* Untuk style ini sebagai container atau wadah dimana untuk lebar/width sebesar 1200px*/
+  .container-side-boundaries {
+    @apply max-w-[1200px] mx-auto flex;
+  }
+  
+  .section-educations {
+    @apply bg-[#1a191e];
+  }
+
+  .section-experiences {
+    @apply bg-white;
+  }
+}
+
+
+:root {
+  --bg: #fff;
+  font: 15px/145% var(--sans);
+  letter-spacing: 0.5px;
+  color-scheme: light dark;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  
+  @media (max-width: 1024px) {
+    font-size: 15px;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+}
+
+#app {
+  max-width: 100%;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}

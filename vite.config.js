@@ -11,4 +11,5 @@ export default defineConfig({
     vue(),
     tailwindcss(), // Framework Tailwind CSS
   ],
+  base: "/"
 })

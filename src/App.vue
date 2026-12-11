@@ -1,4 +1,4 @@
-<!-- 
+<!--
 
 -->
 <script setup>
@@ -15,7 +15,7 @@ import HomePage from './pages/HomePage.vue';
     <Header/>
   </header>
 
-  <main>
+  <main class="flex-1">
     <HomePage/>
   </main>
 

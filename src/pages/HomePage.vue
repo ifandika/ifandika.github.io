@@ -1,30 +1,32 @@
 <template>
-  <main class="overflow-y-auto snap-y snap-mandatory scroll-smooth">
+  <main class="scroll-smooth">
 
     <!-- Bagian Profil -->
     <section
-      class="container-side-boundaries grid grid-cols-1 md:grid-cols-[45%_55%] min-h-[95vh]"
+      class="container-side-boundaries grid grid-cols-1 md:grid-cols-[48%_52%] md:min-h-[88vh]"
     >
       <!-- LEFT: PROFILE INFORMATION -->
       <div class="flex items-center justify-center">
-        <div class="w-full text-left p-5">
+        <div class="w-full text-left px-5 py-14 md:py-20 animate-fade-up">
           <!-- Introduction -->
-          <p class="text-base md:text-lg text-black mb-3">Hey, i'am</p>
+          <p class="mb-4 text-xs md:text-sm font-semibold uppercase tracking-[0.25em] text-accent">Hey, i'am</p>
 
           <!-- Name -->
           <h1
-            class="text-4xl sm:text-5xl md:text-[55px] font-extrabold tracking-tight text-black leading-tight"
+            class="font-display text-4xl sm:text-5xl md:text-[56px] font-semibold tracking-tight text-ink leading-[1.1]"
           >
             Maulana Ifandika
           </h1>
 
           <!-- Profession -->
-          <p class="text-base md:text-lg text-black mt-3">
+          <p class="mt-4 text-base md:text-lg font-medium tracking-wide text-primary">
             Computer Science | Mathematics | Electronics
           </p>
 
+          <div class="mt-6 h-[3px] w-16 rounded-full bg-gold"></div>
+
           <!-- Description -->
-          <p class="text-base md:text-[18px] text-black leading-[1.5] mt-6">
+          <p class="mt-6 max-w-xl text-base md:text-[17px] leading-[1.8] text-slate-600">
             Welcome to my personal website. I love science, technology, and
             mathematics, especially in the field of software development. I
             prefer systems or back-end work, especially those related to logic.
@@ -35,7 +37,7 @@
           </p>
 
           <!-- Social Media -->
-          <div class="flex items-center gap-5 mt-7">
+          <div class="flex items-center gap-3 mt-8">
             <a
               v-for="social in socials"
               :key="social.name"
@@ -43,30 +45,30 @@
               target="_blank"
               rel="noopener noreferrer"
               :aria-label="social.name"
-              class="text-black hover:text-gray-500 transition duration-300 hover:-translate-y-1"
+              class="flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white text-slate-600 transition duration-300 hover:-translate-y-0.5 hover:border-primary hover:bg-primary hover:text-white"
             >
-              <Icon :icon="social.icon" class="w-7 h-7" />
+              <Icon :icon="social.icon" class="w-5 h-5" />
             </a>
           </div>
 
           <!-- Download CV -->
-          <div class="mt-12">
+          <div class="mt-10">
             <a
               href="/cv/cv.pdf"
               download
-              class="inline-flex items-center justify-center bg-[#F99417] hover:bg-[#eca44c] text-black font-bold text-lg px-8 py-3 rounded-lg transition duration-300"
+              class="inline-flex items-center justify-center rounded-md bg-primary px-8 py-3 text-sm font-semibold tracking-wide text-white shadow-sm transition duration-300 hover:bg-ink hover:shadow-md"
             >
               Download My CV
             </a>
           </div>
 
           <!-- Email -->
-          <p class="text-base md:text-lg text-black mt-5">
+          <p class="mt-6 text-sm md:text-base text-slate-600">
             Contact me at
 
             <a
               href="mailto:maulana.ifandika@gmail.com"
-              class="underline underline-offset-2 hover:text-gray-500 transition"
+              class="font-medium text-primary underline decoration-gold decoration-2 underline-offset-4 transition hover:text-accent"
             >
               maulana.ifandika@gmail.com
             </a>
@@ -75,219 +77,208 @@
       </div>
 
       <!-- RIGHT: PROFILE IMAGE -->
-      <div class="flex items-bottom justify-center">
-        <div>
-          <img
-            src="/src/assets/images/img_profile_ifandika.png"
-            alt="Maulana Ifandika"
-            class="h-full w-full object-contain object-bottom"
-          />
-        </div>
+      <div class="relative flex items-end justify-center px-8 pt-6 md:px-0 md:pt-12">
+        <img
+          src="../assets/images/img_profile_ifandika.png"
+          alt="Maulana Ifandika"
+          class="relative z-10 w-full object-contain object-bottom"
+        />
       </div>
     </section>
 
     <!-- Bagian Pendidikan -->
-    <section class="section-educations min-h-[100vh] pt-10 pb-10">
-      <div class="container-side-boundaries pl-5 pr-5 flex flex-col">
-        <h1
-          class="text-[28px] sm:text-5xl md:text-[55px] font-extrabold tracking-tight text-[#F99417]"
-        >
+    <section class="section-educations py-20 md:py-28">
+      <div class="container-side-boundaries px-5 flex flex-col">
+        <p class="section-eyebrow" aria-hidden="true">01</p>
+        <h1 class="section-title mb-4">
           My Educations
         </h1>
 
-        <div
-          class="border-l-[4px] border-l-[#F99417] rounded-[10px] mt-10 p-5 inline-block bg-white"
-        >
-          <h4>2024 - Present</h4>
-          <h1 class="text-[20px] md:text-[30px] font-bold">Universitas Muhammadiyah Purworejo</h1>
-          <h4>B.Sc. | Bachelor of Technology - BTech, Information Technology</h4>
-          <h4>Grade 3.98/4.00</h4>
-          <h4>Activities and societies: Software Engineering, Mathematics, Visual Communication Design</h4>
-          <h4><a href="" class="font-bold underline decoration-2">Detail...</a></h4>
+        <div class="entry-card">
+          <h4 class="entry-meta">2024 - Present</h4>
+          <h1 class="entry-title">Universitas Muhammadiyah Purworejo</h1>
+          <h4 class="entry-sub font-medium text-slate-700">B.Sc. | Bachelor of Technology - BTech, Information Technology</h4>
+          <h4 class="entry-sub">Grade 3.98/4.00</h4>
+          <h4 class="entry-sub">Activities and societies: Software Engineering, Mathematics, Visual Communication Design</h4>
+          <h4><a href="" class="entry-link">Detail...</a></h4>
         </div>
 
-        <div
-          class="border-l-[4px] border-l-[#F99417] rounded-[10px] mt-10 p-5 inline-block bg-white"
-        >
-          <h4>2021 - 2024</h4>
-          <h1 class="text-[20px] md:text-[30px] font-bold">SMK TKM Teknik Purworejo</h1>
-          <h4>Network and System Administration/Administrator</h4>
-          <h4>Grade -</h4>
-          <h4>Activities and societies: Linux (Debian), Mikrotik, Computer Networking, Fiber Optic</h4>
-          <h4><a href="" class="font-bold underline decoration-2">Detail...</a></h4>
+        <div class="entry-card">
+          <h4 class="entry-meta">2021 - 2024</h4>
+          <h1 class="entry-title">SMK TKM Teknik Purworejo</h1>
+          <h4 class="entry-sub font-medium text-slate-700">Network and System Administration/Administrator</h4>
+          <h4 class="entry-sub">Grade -</h4>
+          <h4 class="entry-sub">Activities and societies: Linux (Debian), Mikrotik, Computer Networking, Fiber Optic</h4>
+          <h4><a href="" class="entry-link">Detail...</a></h4>
         </div>
       </div>
     </section>
 
     <!-- Bagian Experiences -->
-    <section class="section-experiences min-h-[100vh] pt-10 pb-10">
-      <div class="container-side-boundaries pl-5 pr-5 flex flex-col">
-        <h1
-          class="text-[28px] sm:text-5xl md:text-[55px] font-extrabold tracking-tight text-[#1a191e] text-right"
-        >
+    <section class="section-experiences py-20 md:py-28">
+      <div class="container-side-boundaries px-5 flex flex-col">
+        <p class="section-eyebrow" aria-hidden="true">02</p>
+        <h1 class="section-title mb-4">
           And Then Experiences
         </h1>
 
-        <div
-          class="text-white border-l-[4px] border-l-[#F99417] rounded-[10px] mt-10 p-5 inline-block bg-[#1a191e]"
-        >
-          <h6>May 2025 - Apr 2026 · 1 yr</h6>
-          <h1 class="text-[20px] md:text-[28px] font-bold">Head of the RPK (Research and Scientific Development) Division PK IMM AR Fachruddin</h1>
-          <h6>Universitas Muhammadiyah Purworejo · Contract</h6>
-          <h6>Purworejo Regency, Central Java, Indonesia · Hybrid</h6>
-          <br>
+        <div class="entry-card">
+          <h6 class="entry-meta">May 2025 - Apr 2026 · 1 yr</h6>
+          <h1 class="entry-title">Head of the RPK (Research and Scientific Development) Division PK IMM AR Fachruddin</h1>
+          <h6 class="entry-sub font-medium text-slate-700">Universitas Muhammadiyah Purworejo · Contract</h6>
+          <h6 class="entry-sub !mt-0.5">Purworejo Regency, Central Java, Indonesia · Hybrid</h6>
           <div>
-            <ul>
-              <li>- Management of field members in the routine work program of the RPK field
+            <ul class="entry-list">
+              <li>Management of field members in the routine work program of the RPK field
               </li>
-              <li>- Running field work programs (national film screenings, creation of field social media, RPK library website, essay training, PPK Ormawa)</li>
+              <li>Running field work programs (national film screenings, creation of field social media, RPK library website, essay training, PPK Ormawa)</li>
             </ul>
           </div>
-          <h4><a href="" class="font-bold underline decoration-2">Detail...</a></h4>
+          <h4><a href="" class="entry-link">Detail...</a></h4>
         </div>
 
-        <div
-          class="text-white border-l-[4px] border-l-[#F99417] rounded-[10px] mt-10 p-5 inline-block bg-[#1a191e]"
-        >
-          <h6>May 2025 - Apr 2026 · 1 yr</h6>
-          <h1 class="text-[20px] md:text-[28px] font-bold">Head of the RPK (Research and Scientific Development) Division PK IMM AR Fachruddin</h1>
-          <h6>Universitas Muhammadiyah Purworejo · Contract</h6>
-          <h6>Purworejo Regency, Central Java, Indonesia · Hybrid</h6>
-          <br>
+        <div class="entry-card">
+          <h6 class="entry-meta">May 2025 - Apr 2026 · 1 yr</h6>
+          <h1 class="entry-title">Head of the RPK (Research and Scientific Development) Division PK IMM AR Fachruddin</h1>
+          <h6 class="entry-sub font-medium text-slate-700">Universitas Muhammadiyah Purworejo · Contract</h6>
+          <h6 class="entry-sub !mt-0.5">Purworejo Regency, Central Java, Indonesia · Hybrid</h6>
           <div>
-            <ul>
-              <li>- Management of field members in the routine work program of the RPK field
+            <ul class="entry-list">
+              <li>Management of field members in the routine work program of the RPK field
               </li>
-              <li>- Running field work programs (national film screenings, creation of field social media, RPK library website, essay training, PPK Ormawa)</li>
+              <li>Running field work programs (national film screenings, creation of field social media, RPK library website, essay training, PPK Ormawa)</li>
             </ul>
           </div>
-          <h4><a href="" class="font-bold underline decoration-2">Detail...</a></h4>
+          <h4><a href="" class="entry-link">Detail...</a></h4>
         </div>
 
       </div>
     </section>
 
     <!-- Bagian Articles -->
-    <section class="section-educations min-h-[100vh] pt-10 pb-10">
-      <div class="container-side-boundaries pl-5 pr-5 flex flex-col">
-        <h1
-          class="text-[28px] sm:text-5xl md:text-[55px] font-extrabold tracking-tight text-[#F99417]"
-        >
+    <section class="section-educations py-20 md:py-28">
+      <div class="container-side-boundaries px-5 flex flex-col">
+        <p class="section-eyebrow" aria-hidden="true">03</p>
+        <h1 class="section-title mb-4">
           The article I wrote
         </h1>
 
-        <div
-          class="border-l-[4px] border-l-[#F99417] rounded-[10px] mt-10 p-5 inline-block bg-white"
-        >
-          <h4>October 2026</h4>
-          <h1 class="text-[20px] md:text-[30px] font-bold">Determining the Head of a Laboratory Based on Candidate Data and Criterion Weights Using the SAW (Simple Additive Weighting) Method</h1>
-          <h4>Article No-13 | At a university, an selection for a laboratory head is being held, with six candidates nominated. Each candidate possesses unique strengths or qualifications.</h4>
-          <h4><a href="" class="font-bold underline decoration-2">Read at Medium...</a></h4>
-        </div>
-        
-        <div
-          class="border-l-[4px] border-l-[#F99417] rounded-[10px] mt-10 p-5 inline-block bg-white"
-        >
-          <h4>October 2026</h4>
-          <h1 class="text-[20px] md:text-[30px] font-bold">Determining the Head of a Laboratory Based on Candidate Data and Criterion Weights Using the SAW (Simple Additive Weighting) Method</h1>
-          <h4>Article No-13 | At a university, an selection for a laboratory head is being held, with six candidates nominated. Each candidate possesses unique strengths or qualifications.</h4>
-          <h4><a href="" class="font-bold underline decoration-2">Read at Medium...</a></h4>
-        </div>
-        <div
-          class="border-l-[4px] border-l-[#F99417] rounded-[10px] mt-10 p-5 inline-block bg-white"
-        >
-          <h4>October 2026</h4>
-          <h1 class="text-[20px] md:text-[30px] font-bold">Determining the Head of a Laboratory Based on Candidate Data and Criterion Weights Using the SAW (Simple Additive Weighting) Method</h1>
-          <h4>Article No-13 | At a university, an selection for a laboratory head is being held, with six candidates nominated. Each candidate possesses unique strengths or qualifications.</h4>
-          <h4><a href="" class="font-bold underline decoration-2">Read at Medium...</a></h4>
+        <div class="entry-card">
+          <h4 class="entry-meta">October 2026</h4>
+          <h1 class="entry-title">Determining the Head of a Laboratory Based on Candidate Data and Criterion Weights Using the SAW (Simple Additive Weighting) Method</h1>
+          <h4 class="entry-sub">Article No-13 | At a university, an selection for a laboratory head is being held, with six candidates nominated. Each candidate possesses unique strengths or qualifications.</h4>
+          <h4><a href="" class="entry-link">Read at Medium...</a></h4>
         </div>
 
-        <div
-          class="border-l-[4px] border-l-[#F99417] rounded-[10px] mt-10 p-5 inline-block bg-white"
-        >
-          <h4>October 2026</h4>
-          <h1 class="text-[20px] md:text-[30px] font-bold">Determining the Head of a Laboratory Based on Candidate Data and Criterion Weights Using the SAW (Simple Additive Weighting) Method</h1>
-          <h4>Article No-13 | At a university, an selection for a laboratory head is being held, with six candidates nominated. Each candidate possesses unique strengths or qualifications.</h4>
-          <h4><a href="" class="font-bold underline decoration-2">Read at Medium...</a></h4>
+        <div class="entry-card">
+          <h4 class="entry-meta">October 2026</h4>
+          <h1 class="entry-title">Determining the Head of a Laboratory Based on Candidate Data and Criterion Weights Using the SAW (Simple Additive Weighting) Method</h1>
+          <h4 class="entry-sub">Article No-13 | At a university, an selection for a laboratory head is being held, with six candidates nominated. Each candidate possesses unique strengths or qualifications.</h4>
+          <h4><a href="" class="entry-link">Read at Medium...</a></h4>
         </div>
 
-        <h4 class="mt-10 text-white w-full text-center"><a class="underline" href="">Vie more in Medium...</a></h4>
+        <div class="entry-card">
+          <h4 class="entry-meta">October 2026</h4>
+          <h1 class="entry-title">Determining the Head of a Laboratory Based on Candidate Data and Criterion Weights Using the SAW (Simple Additive Weighting) Method</h1>
+          <h4 class="entry-sub">Article No-13 | At a university, an selection for a laboratory head is being held, with six candidates nominated. Each candidate possesses unique strengths or qualifications.</h4>
+          <h4><a href="" class="entry-link">Read at Medium...</a></h4>
+        </div>
+
+        <div class="entry-card">
+          <h4 class="entry-meta">October 2026</h4>
+          <h1 class="entry-title">Determining the Head of a Laboratory Based on Candidate Data and Criterion Weights Using the SAW (Simple Additive Weighting) Method</h1>
+          <h4 class="entry-sub">Article No-13 | At a university, an selection for a laboratory head is being held, with six candidates nominated. Each candidate possesses unique strengths or qualifications.</h4>
+          <h4><a href="" class="entry-link">Read at Medium...</a></h4>
+        </div>
+
+        <h4 class="mt-12 w-full text-center"><a class="link-more" href="">Vie more in Medium...</a></h4>
 
       </div>
     </section>
 
     <!-- Bagian Certificates -->
-    <section class="section-experiences min-h-[100vh] pt-10 pb-10">
-      <div class="container-side-boundaries pl-5 pr-5 flex flex-col">
-        <h1
-          class="text-[28px] sm:text-5xl md:text-[55px] font-extrabold tracking-tight text-[#1a191e] text-right"
-        >
+    <section class="section-experiences py-20 md:py-28">
+      <div class="container-side-boundaries px-5 flex flex-col">
+        <p class="section-eyebrow" aria-hidden="true">04</p>
+        <h1 class="section-title mb-4">
           Some of my Projects
         </h1>
 
-        <div
-          class="text-white border-l-[4px] border-l-[#F99417] rounded-[10px] mt-10 p-5 inline-block bg-[#1a191e]"
-        >
-          <h6>December 2026</h6>
-          <h1 class="text-[20px] md:text-[28px] font-bold">Project Aplikasi Desktop dengan JavaFX</h1>
-          <h6>Desktop App | JavaFX | Java</h6>
+        <div class="entry-card">
+          <h6 class="entry-meta">December 2026</h6>
+          <h1 class="entry-title">Project Aplikasi Desktop dengan JavaFX</h1>
+          <h6 class="entry-sub font-medium text-slate-700">Desktop App | JavaFX | Java</h6>
           <div>
-            <ul>
-              <li>- Projek ini adalah salah satu big project ketika saya kuliah S1</li>
-              <li>- Membuat aplikasi desktop menggunakan bahasa pemrograman JavaFX</li>
-            </ul>
-          </div>
-          <br>
-          <h4><a href="" class="font-bold underline decoration-2">Baca lebih lanjut....</a></h4>
-        </div>
-
-        <div
-          class="text-white border-l-[4px] border-l-[#F99417] rounded-[10px] mt-10 p-5 inline-block bg-[#1a191e]"
-        >
-          <h6>December 2026</h6>
-          <h1 class="text-[20px] md:text-[28px] font-bold">Project Aplikasi Desktop dengan JavaFX</h1>
-          <h6>Desktop App | JavaFX | Java</h6>
-          <div>
-            <ul class="list-disc">
+            <ul class="entry-list">
               <li>Projek ini adalah salah satu big project ketika saya kuliah S1</li>
               <li>Membuat aplikasi desktop menggunakan bahasa pemrograman JavaFX</li>
             </ul>
           </div>
-          <br>
-          <h4><a href="" class="font-bold underline decoration-2">Baca lebih lanjut....</a></h4>
+          <h4><a href="" class="entry-link">Baca lebih lanjut....</a></h4>
         </div>
-        
-        <h4 class="mt-10 w-full text-center"><a class="underline" href="">Vie more my Projects...</a></h4>
+
+        <div class="entry-card">
+          <h6 class="entry-meta">December 2026</h6>
+          <h1 class="entry-title">Project Aplikasi Desktop dengan JavaFX</h1>
+          <h6 class="entry-sub font-medium text-slate-700">Desktop App | JavaFX | Java</h6>
+          <div>
+            <ul class="entry-list">
+              <li>Projek ini adalah salah satu big project ketika saya kuliah S1</li>
+              <li>Membuat aplikasi desktop menggunakan bahasa pemrograman JavaFX</li>
+            </ul>
+          </div>
+          <h4><a href="" class="entry-link">Baca lebih lanjut....</a></h4>
+        </div>
+
+        <h4 class="mt-12 w-full text-center"><a class="link-more" href="">Vie more my Projects...</a></h4>
 
       </div>
     </section>
 
-    <section class="section-educations min-h-[100vh] pt-10 pb-10">
-      <div class="container-side-boundaries pl-5 pr-5 flex flex-col">
-        <h1
-          class="text-[28px] sm:text-5xl md:text-[55px] font-extrabold tracking-tight text-[#F99417]"
-        >
+    <!-- Bagian Sertifikat -->
+    <section class="section-educations py-20 md:py-28">
+      <div class="container-side-boundaries px-5 flex flex-col">
+        <p class="section-eyebrow" aria-hidden="true">05</p>
+        <h1 class="section-title mb-4">
           List of my Certificates
         </h1>
 
-        <div class="mt-10 ml-5">
-          <ul class="list-disc text-[20px] text-white">
-            <li class="mb-3">2026 / APPRECIATE / PEKAN SAINTEK UMPWR: Lomba Essay Smart Word, Smart Minds : Sains dan Teknologi Untuk Peradaban Modern - <a href="" class="underline">View</a></li>
-            <li class="mb-3">2026 / APPRECIATE / PEKAN SAINTEK UMPWR: Lomba Essay Smart Word, Smart Minds : Sains dan Teknologi Untuk Peradaban Modern - <a href="" class="underline">View</a></li>
-            <li class="mb-3">2026 / APPRECIATE / PEKAN SAINTEK UMPWR: Lomba Essay Smart Word, Smart Minds : Sains dan Teknologi Untuk Peradaban Modern - <a href="" class="underline">View</a></li>
-            <li class="mb-3">2026 / APPRECIATE / PEKAN SAINTEK UMPWR: Lomba Essay Smart Word, Smart Minds : Sains dan Teknologi Untuk Peradaban Modern - <a href="" class="underline">View</a></li>
-            <li class="mb-3">2026 / APPRECIATE / PEKAN SAINTEK UMPWR: Lomba Essay Smart Word, Smart Minds : Sains dan Teknologi Untuk Peradaban Modern - <a href="" class="underline">View</a></li>
-            <li class="mb-3">2026 / APPRECIATE / PEKAN SAINTEK UMPWR: Lomba Essay Smart Word, Smart Minds : Sains dan Teknologi Untuk Peradaban Modern - <a href="" class="underline">View</a></li>
-            <li class="mb-3">2026 / APPRECIATE / PEKAN SAINTEK UMPWR: Lomba Essay Smart Word, Smart Minds : Sains dan Teknologi Untuk Peradaban Modern - <a href="" class="underline">View</a></li>
-            <li class="mb-3">2026 / APPRECIATE / PEKAN SAINTEK UMPWR: Lomba Essay Smart Word, Smart Minds : Sains dan Teknologi Untuk Peradaban Modern - <a href="" class="underline">View</a></li>
-            <li class="mb-3">2026 / APPRECIATE / PEKAN SAINTEK UMPWR: Lomba Essay Smart Word, Smart Minds : Sains dan Teknologi Untuk Peradaban Modern - <a href="" class="underline">View</a></li>
-            <li class="mb-3">2026 / APPRECIATE / PEKAN SAINTEK UMPWR: Lomba Essay Smart Word, Smart Minds : Sains dan Teknologi Untuk Peradaban Modern - <a href="" class="underline">View</a></li>
-          </ul>
-        </div>
+        <ul class="mt-6 divide-y divide-line overflow-hidden rounded-lg border border-line border-l-4 border-l-gold bg-white">
+          <li class="px-6 py-4 text-[15px] md:text-base leading-relaxed text-slate-700 transition hover:bg-paper">
+            2026 / APPRECIATE / PEKAN SAINTEK UMPWR: Lomba Essay Smart Word, Smart Minds : Sains dan Teknologi Untuk Peradaban Modern - <a href="" class="font-semibold text-primary underline decoration-gold decoration-2 underline-offset-4 transition hover:text-accent">View</a>
+          </li>
+          <li class="px-6 py-4 text-[15px] md:text-base leading-relaxed text-slate-700 transition hover:bg-paper">
+            2026 / APPRECIATE / PEKAN SAINTEK UMPWR: Lomba Essay Smart Word, Smart Minds : Sains dan Teknologi Untuk Peradaban Modern - <a href="" class="font-semibold text-primary underline decoration-gold decoration-2 underline-offset-4 transition hover:text-accent">View</a>
+          </li>
+          <li class="px-6 py-4 text-[15px] md:text-base leading-relaxed text-slate-700 transition hover:bg-paper">
+            2026 / APPRECIATE / PEKAN SAINTEK UMPWR: Lomba Essay Smart Word, Smart Minds : Sains dan Teknologi Untuk Peradaban Modern - <a href="" class="font-semibold text-primary underline decoration-gold decoration-2 underline-offset-4 transition hover:text-accent">View</a>
+          </li>
+          <li class="px-6 py-4 text-[15px] md:text-base leading-relaxed text-slate-700 transition hover:bg-paper">
+            2026 / APPRECIATE / PEKAN SAINTEK UMPWR: Lomba Essay Smart Word, Smart Minds : Sains dan Teknologi Untuk Peradaban Modern - <a href="" class="font-semibold text-primary underline decoration-gold decoration-2 underline-offset-4 transition hover:text-accent">View</a>
+          </li>
+          <li class="px-6 py-4 text-[15px] md:text-base leading-relaxed text-slate-700 transition hover:bg-paper">
+            2026 / APPRECIATE / PEKAN SAINTEK UMPWR: Lomba Essay Smart Word, Smart Minds : Sains dan Teknologi Untuk Peradaban Modern - <a href="" class="font-semibold text-primary underline decoration-gold decoration-2 underline-offset-4 transition hover:text-accent">View</a>
+          </li>
+          <li class="px-6 py-4 text-[15px] md:text-base leading-relaxed text-slate-700 transition hover:bg-paper">
+            2026 / APPRECIATE / PEKAN SAINTEK UMPWR: Lomba Essay Smart Word, Smart Minds : Sains dan Teknologi Untuk Peradaban Modern - <a href="" class="font-semibold text-primary underline decoration-gold decoration-2 underline-offset-4 transition hover:text-accent">View</a>
+          </li>
+          <li class="px-6 py-4 text-[15px] md:text-base leading-relaxed text-slate-700 transition hover:bg-paper">
+            2026 / APPRECIATE / PEKAN SAINTEK UMPWR: Lomba Essay Smart Word, Smart Minds : Sains dan Teknologi Untuk Peradaban Modern - <a href="" class="font-semibold text-primary underline decoration-gold decoration-2 underline-offset-4 transition hover:text-accent">View</a>
+          </li>
+          <li class="px-6 py-4 text-[15px] md:text-base leading-relaxed text-slate-700 transition hover:bg-paper">
+            2026 / APPRECIATE / PEKAN SAINTEK UMPWR: Lomba Essay Smart Word, Smart Minds : Sains dan Teknologi Untuk Peradaban Modern - <a href="" class="font-semibold text-primary underline decoration-gold decoration-2 underline-offset-4 transition hover:text-accent">View</a>
+          </li>
+          <li class="px-6 py-4 text-[15px] md:text-base leading-relaxed text-slate-700 transition hover:bg-paper">
+            2026 / APPRECIATE / PEKAN SAINTEK UMPWR: Lomba Essay Smart Word, Smart Minds : Sains dan Teknologi Untuk Peradaban Modern - <a href="" class="font-semibold text-primary underline decoration-gold decoration-2 underline-offset-4 transition hover:text-accent">View</a>
+          </li>
+          <li class="px-6 py-4 text-[15px] md:text-base leading-relaxed text-slate-700 transition hover:bg-paper">
+            2026 / APPRECIATE / PEKAN SAINTEK UMPWR: Lomba Essay Smart Word, Smart Minds : Sains dan Teknologi Untuk Peradaban Modern - <a href="" class="font-semibold text-primary underline decoration-gold decoration-2 underline-offset-4 transition hover:text-accent">View</a>
+          </li>
+        </ul>
 
       </div>
     </section>
-    
+
   </main>
 </template>
 

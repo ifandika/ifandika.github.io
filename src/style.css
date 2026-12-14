@@ -1,11 +1,39 @@
+/* Font: Playfair Display (judul, serif elegan), Inter (teks), Amiri (teks Arab) */
+@import url("https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap");
 @import "tailwindcss";
 
 
 /* Untuk bagian custom tema/warna */
 @theme {
-  --color-primary: #2563eb;
+  /* Warna utama: navy akademik */
+  --color-primary: #1e3a5f;
   --color-secondary: #64748b;
-  --font-display: "Poppins", sans-serif;
+  --color-ink: #0f1c33;
+
+  /* Aksen emas lembut: accent untuk teks kecil, gold untuk garis/dekorasi */
+  --color-accent: #8a6d25;
+  --color-gold: #c2a15a;
+
+  /* Latar bagian selang-seling (hampir putih) dan warna garis */
+  --color-paper: #f8f9fb;
+  --color-line: #e2e8f0;
+
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-arabic: "Amiri", "Traditional Arabic", serif;
+
+  --animate-fade-up: fade-up 0.8s ease-out both;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
 }
 
 
@@ -15,37 +43,90 @@
   .container-side-boundaries {
     @apply max-w-[1200px] mx-auto flex;
   }
-  
+
+  /* Bagian dengan latar sedikit keabu-abuan (Pendidikan, Artikel, Sertifikat) */
   .section-educations {
-    @apply bg-[#1a191e];
+    @apply bg-paper border-y border-line;
   }
 
+  /* Bagian dengan latar putih (Pengalaman, Proyek) */
   .section-experiences {
     @apply bg-white;
+  }
+
+  /* Judul tiap bagian */
+  .section-eyebrow {
+    @apply mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-accent;
+  }
+
+  .section-title {
+    @apply font-display text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-ink
+      after:mt-5 after:block after:h-[3px] after:w-16 after:rounded-full after:bg-gold;
+  }
+
+  /* Kartu entri (pendidikan, pengalaman, artikel, proyek) */
+  .entry-card {
+    @apply mt-6 w-full rounded-lg border border-line border-l-4 border-l-gold bg-white p-6 md:p-8
+      shadow-[0_1px_2px_rgba(15,28,51,0.04)] transition duration-300
+      hover:-translate-y-0.5 hover:shadow-[0_14px_32px_-14px_rgba(15,28,51,0.22)];
+  }
+
+  .entry-meta {
+    @apply text-xs font-semibold uppercase tracking-[0.14em] text-accent;
+  }
+
+  .entry-title {
+    @apply mt-2 font-display text-xl md:text-2xl font-semibold leading-snug text-ink;
+  }
+
+  .entry-sub {
+    @apply mt-1.5 text-[15px] leading-relaxed text-slate-600;
+  }
+
+  .entry-list {
+    @apply mt-4 list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed text-slate-600 marker:text-gold;
+  }
+
+  .entry-link {
+    @apply mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition
+      underline-offset-4 hover:text-accent hover:underline
+      after:inline-block after:transition-transform after:content-['→'] hover:after:translate-x-1;
+  }
+
+  /* Tautan "lihat selengkapnya" di bawah daftar */
+  .link-more {
+    @apply inline-block border-b border-gold pb-0.5 text-sm font-semibold tracking-wide text-primary
+      transition hover:text-accent;
   }
 }
 
 
 :root {
-  --bg: #fff;
-  font: 15px/145% var(--sans);
-  letter-spacing: 0.5px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
+  color-scheme: light;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #334155;
+  background: #ffffff;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  
-  @media (max-width: 1024px) {
-    font-size: 15px;
-  }
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--font-sans);
+  color: #334155;
+  background: #ffffff;
+}
+
+::selection {
+  background: #e9dfc3;
+  color: #0f1c33;
 }
 
 #app {
@@ -54,4 +135,14 @@ body {
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
 }

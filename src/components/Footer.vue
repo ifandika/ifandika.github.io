@@ -9,7 +9,6 @@ const year = new Date().getFullYear()
       class="section-experiences flex items-center justify-center py-24 md:py-32 text-center"
     >
       <div class="container-side-boundaries flex flex-col items-center px-5">
-        <div class="mb-10 h-[3px] w-16 rounded-full bg-gold"></div>
 
         <h1
           dir="rtl"
